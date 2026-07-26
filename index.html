@@ -5,34 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Word to PDF Converter</title>
 <link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 </head>
 <body>
 
-<!-- Animated Background -->
 <div id="bg-canvas"></div>
+<div class="aurora"></div>
 
-<!-- Header -->
 <header>
-  <h2 class="header-title">Word to PDF Converter</h2>
+  <div class="header-inner">
+    <span class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/>
+      </svg>
+    </span>
+    <h2 class="header-title">Word <span class="arrow">→</span> PDF Converter</h2>
+  </div>
 </header>
 
-<!-- Main Container -->
-<div class="container">
-  <div id="drop-area" class="drop-area">
-    <p>Drag & Drop your Word files here</p>
-    <input type="file" id="fileElem" multiple accept=".doc,.docx">
-    <button id="fileSelect">Select Files</button>
-  </div>
-  <div id="file-list"></div>
-  <button id="convertBtn" class="convert-btn">Convert to PDF</button>
-  <div id="download-links"></div>
-</div>
+<main class="stage">
+  <div class="container">
+    <div class="glow-ring"></div>
 
-<!-- Footer -->
+    <p class="eyebrow">Fast · Secure · Free</p>
+    <h1 class="title">Convert your documents<br>in seconds</h1>
+    <p class="subtitle">Drop your <b>.doc</b> or <b>.docx</b> files below and get clean, ready-to-share PDFs.</p>
+
+    <div id="drop-area" class="drop-area">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/>
+        </svg>
+      </div>
+      <p class="drop-title">Drag &amp; Drop your Word files here</p>
+      <p class="drop-hint">or browse from your device</p>
+      <input type="file" id="fileElem" multiple accept=".doc,.docx">
+      <button id="fileSelect" class="ghost-btn">Select Files</button>
+    </div>
+
+    <div id="file-list"></div>
+
+    <button id="convertBtn" class="convert-btn">
+      <span>Convert to PDF</span>
+    </button>
+
+    <div id="download-links"></div>
+  </div>
+</main>
+
 <footer>
-  <p>© 2025 Made by Aditya Singh</p>
+  <p>© 2025 Made by <span>Aditya Singh</span></p>
 </footer>
 
 <script src="script.js"></script>

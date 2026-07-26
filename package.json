@@ -1,13 +1,19 @@
 {
   "name": "word-to-pdf",
   "version": "1.0.0",
-  "description": "",
+  "description": "Simple Word (.doc/.docx) to PDF converter built with Express and LibreOffice",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "word",
+    "pdf",
+    "converter",
+    "express",
+    "libreoffice"
+  ],
+  "author": "Aditya Singh",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",

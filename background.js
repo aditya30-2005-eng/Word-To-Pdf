@@ -1,26 +1,36 @@
+
+const PARTICLE_COUNT = 700;
+const SPREAD = 100;
+
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha:true });
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 50;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.getElementById('bg-canvas').appendChild(renderer.domElement);
 
-const geometry = new THREE.BufferGeometry();
-const particleCount = 700;
 const positions = [];
-
-for (let i = 0; i < particleCount; i++) {
-  positions.push((Math.random() - 0.5) * 100); // x
-  positions.push((Math.random() - 0.5) * 100); // y
-  positions.push((Math.random() - 0.5) * 100); // z
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  positions.push(
+    (Math.random() - 0.5) * SPREAD,
+    (Math.random() - 0.5) * SPREAD,
+    (Math.random() - 0.5) * SPREAD
+  );
 }
 
-geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+const geometry = new THREE.BufferGeometry();
+geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
 
-const material = new THREE.PointsMaterial({ color: 0x00d4ff, size: 0.4, transparent:true, opacity:0.8 });
+const material = new THREE.PointsMaterial({
+  color: 0x6fe6ff,
+  size: 0.35,
+  transparent: true,
+  opacity: 0.55
+});
+
 const particles = new THREE.Points(geometry, material);
 scene.add(particles);
-
-camera.position.z = 50;
 
 function animate() {
   requestAnimationFrame(animate);
@@ -31,7 +41,7 @@ function animate() {
 animate();
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
